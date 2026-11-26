@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Музей трёх эпох — медали России и СССР</title>
+<style>
+/* ====== ТЕМЫ ====== */
+:root {
+  --bg: #f5f1ea; --surface: #fff; --surface-2: #faf7f2;
+  --text: #241f1a; --muted: #6b625a;
+  --border: #e4dccf; --border-strong: #cfc4b2;
+  --accent: #8a6d3b;
+  --era-empire: #8a6d3b; --era-ussr: #a02020; --era-rf: #1e3a5f;
+  --radius: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+  --shadow: 0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.16);
+  --header-h: 64px;
+  --viewer-bg: radial-gradient(circle at 50% 40%, #fbf8f0, #e8ddc8);
+}
+[data-theme="dark"] {
+  --bg: #1a1816; --surface: #24211d; --surface-2: #2c2823;
+  --text: #f0ebe2; --muted: #a39b91;
+  --border: #3a352e; --border-strong: #524b41;
+  --accent: #d4b06a;
+  --era-empire: #d4b06a; --era-ussr: #e05555; --era-rf: #6a9fd8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.3);
+  --shadow: 0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.6);
+  --viewer-bg: radial-gradient(circle at 50% 40%, #2c2823, #1a1816);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.55;
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+  transition: background .3s, color .3s;
+}
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select { font: inherit; }
+
+/* ====== HEADER ====== */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); height: var(--header-h);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 24px;
+  height: 100%; display: flex; align-items: center; gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d4b06a, #8a6d3b 60%, #5a461f);
+  display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 800;
+}
+.search { flex: 1; max-width: 400px; position: relative; margin-left: 24px; }
+.search input {
+  width: 100%; padding: 9px 14px 9px 38px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); font-size: 14px; transition: border-color .15s, box-shadow .15s, background .3s;
+  color: var(--text);
+}
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(138,109,59,.15); }
+.search::before { content: '⌕'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--muted); }
+.header-actions { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: background .15s, color .15s; position: relative; }
+.icon-btn:hover { background: var(--surface); color: var(--text); }
+.icon-btn.active { color: var(--text); background: var(--surface-2); }
+.badge {
+  position: absolute; top: 2px; right: 2px; background: var(--era-ussr); color: #fff;
+  font-size: 10px; font-weight: 700; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px;
+  display: grid; place-items: center; opacity: 0; transform: scale(.5); transition: all .2s;
+}
+.badge.show { opacity: 1; transform: scale(1); }
+.icon-svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ====== HERO ====== */
+.hero { max-width: 1280px; margin: 0 auto; padding: 40px 24px 24px; }
+.hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; margin-bottom: 12px; }
+.hero p { color: var(--muted); font-size: 17px; max-width: 640px; margin-bottom: 32px; }
+.era-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .era-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .era-grid { grid-template-columns: 1fr; } }
+.era-card {
+  position: relative; padding: 24px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+  text-align: left; overflow: hidden; cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .3s, border-color .3s;
+  display: flex; flex-direction: column; gap: 12px; min-height: 180px;
+}
+.era-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.era-card.active { box-shadow: 0 0 0 2px currentColor inset; }
+.era-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0%, currentColor, transparent 60%); opacity: .06; pointer-events: none; }
+.era-card[data-era="empire"] { color: var(--era-empire); }
+.era-card[data-era="ussr"]   { color: var(--era-ussr); }
+.era-card[data-era="rf"]     { color: var(--era-rf); }
+.era-card[data-era="all"]    { color: var(--text); }
+.era-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.era-name { font-size: 22px; font-weight: 800; color: var(--text); letter-spacing: -.01em; line-height: 1.2; }
+.era-years { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.era-count { margin-top: auto; font-size: 13px; color: var(--muted); }
+.era-count strong { color: var(--text); }
+
+/* ====== HALLS-MODE ====== */
+body.halls-mode .hero { display: none; }
+body.halls-mode #sort-select { display: none; }
+
+/* ====== VIEW ====== */
+.view { max-width: 1280px; margin: 0 auto; padding: 16px 24px 64px; }
+.view-toolbar { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; flex-wrap: wrap; transition: border-color .3s; min-height: 68px; }
+.segmented { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px; transition: background .3s, border-color .3s; }
+.segmented button { padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); transition: all .15s; }
+.segmented button.active { background: var(--text); color: var(--bg); }
+.segmented button:hover:not(.active) { color: var(--text); }
+
+.filter-chips { display: flex; gap: 6px; flex-wrap: wrap; transition: opacity .2s, visibility .2s; }
+.filter-chips.hidden { display: none; }
+.chip { padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; background: var(--surface); border: 1px solid var(--border); color: var(--muted); transition: all .15s; }
+.chip:hover { color: var(--text); border-color: var(--border-strong); }
+.chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.sort-select {
+  padding: 6px 28px 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b625a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--border); color: var(--text); cursor: pointer;
+  -webkit-appearance: none; appearance: none; transition: border-color .15s, background .3s;
+}
+.sort-select:hover { border-color: var(--border-strong); }
+.sort-select:focus { outline: none; border-color: var(--accent); }
+
+.result-count { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ====== CATALOG ====== */
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.medal-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; cursor: pointer;
+  transition: transform .2s, box-shadow .2s, background .3s, border-color .3s; text-align: left;
+  display: flex; flex-direction: column; padding: 0; width: 100%;
+}
+.medal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+/* ИЗМЕНЕНО: убран padding у контейнера, чтобы картинка заполняла всё пространство */
+.medal-thumb { aspect-ratio: 1; background: var(--surface-2); display: grid; place-items: center; padding: 0; transition: background .3s; position: relative; overflow: hidden; }
+
+/* ИЗМЕНЕНО: Картинка растягивается на 100% и обрезает лишнее (object-fit: cover) */
+.medal-img-thumb {
+  width: 100%; height: 100%; 
+  object-fit: cover; 
+  transition: transform .3s cubic-bezier(.2,.8,.2,1); 
+}
+.medal-card:hover .medal-img-thumb { transform: scale(1.05); }
+
+.medal-shape {
+  width: 100%; max-width: 140px; position: relative; display: grid; place-items: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .04em; text-align: center; padding: 14px; line-height: 1.2;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.2), inset 0 -8px 16px rgba(0,0,0,.15), inset 0 8px 16px rgba(255,255,255,.1), 0 6px 16px rgba(0,0,0,.15);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1); overflow: hidden;
+}
+.medal-shape::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(0,0,0,.04) 0deg 3deg, transparent 3deg 6deg);
+  pointer-events: none; border-radius: inherit;
+}
+.medal-shape::after {
+  content: ''; position: absolute; inset: 10%; border: 1px solid rgba(255,255,255,.15);
+  pointer-events: none; border-radius: inherit;
+}
+.medal-card:hover .medal-shape { transform: rotate(-2deg) scale(1.03); }
+.medal-shape .disc-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; width: 100%; position: relative; z-index: 1; }
+
+/* ИЗМЕНЕНО: Если нет картинки, заглушка тоже заполняет кадр */
+.medal-thumb .medal-shape { width: 85%; height: 85%; max-width: none; }
+
+.shape-circle { border-radius: 50%; aspect-ratio: 1; }
+.shape-oval { border-radius: 50%; aspect-ratio: 1 / 1.3; max-width: 110px; }
+.shape-rhombus { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); aspect-ratio: 1; }
+.shape-square { border-radius: 8px; aspect-ratio: 1; }
+.shape-octagon { clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); aspect-ratio: 1; }
+.shape-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); aspect-ratio: 1; }
+.shape-cross { clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%); aspect-ratio: 1; }
+
+.medal-shape.gold   { background: radial-gradient(circle at 32% 28%, #f5d878, #e0b842 35%, #b8931f 65%, #7a6212); color: rgba(122,98,18,.85); }
+.medal-shape.silver { background: radial-gradient(circle at 32% 28%, #f0f0f0, #c8c8c8 35%, #9a9a9a 65%, #6a6a6a); color: rgba(60,60,60,.85); }
+.medal-shape.bronze { background: radial-gradient(circle at 32% 28%, #e8b98a, #c68a5a 35%, #9a6a3b 65%, #5a3f1f); color: rgba(70,40,10,.85); }
+.medal-shape.red    { background: radial-gradient(circle at 32% 28%, #f08a8a, #c85a5a 35%, #9a3b3b 65%, #5a1f1f); color: rgba(255,255,255,.9); }
+.medal-shape.blue   { background: radial-gradient(circle at 32% 28%, #8ab9f0, #5a8ac8 35%, #3b6a9a 65%, #1f3f5a); color: rgba(255,255,255,.9); }
+
+.medal-meta { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.medal-meta h3 { font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.medal-meta .sub { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.era-badge { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: #fff; }
+.era-badge.empire { background: var(--era-empire); color: #241f1a; }
+.era-badge.ussr { background: var(--era-ussr); color: #fff; }
+.era-badge.rf { background: var(--era-rf); color: #fff; }
+.medal-meta .era-badge { margin-left: auto; }
+
+/* ====== HALLS ====== */
+.halls { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.hall-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s, background .3s, border-color .3s; display: flex; flex-direction: column; text-align: left; width: 100%; padding: 0; }
+.hall-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.hall-cover { aspect-ratio: 16/9; background: var(--surface-2); display: grid; place-items: center; position: relative; overflow: hidden; transition: background .3s; }
+.hall-cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 40%, rgba(255,255,255,.1), transparent 50%); }
+.hall-emblem { font-size: 32px; font-weight: 800; letter-spacing: .1em; color: var(--text); opacity: .15; z-index: 1; text-align: center; }
+.hall-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.hall-body h3 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+.hall-body p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.hall-footer { display: flex; gap: 12px; font-size: 13px; color: var(--muted); margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); transition: border-color .3s; }
+.era-dot { display: inline-flex; align-items: center; gap: 6px; }
+.era-dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; }
+.era-dot.empire::before { background: var(--era-empire); }
+.era-dot.ussr::before { background: var(--era-ussr); }
+.era-dot.rf::before { background: var(--era-rf); }
+
+/* ====== MODAL ====== */
+.modal-bg { position: fixed; inset: 0; background: rgba(10,8,6,.7); backdrop-filter: blur(4px); z-index: 100; display: none; place-items: center; padding: 24px; animation: fadeIn .15s ease; }
+.modal-bg.open { display: grid; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal { background: var(--bg); border-radius: 16px; max-width: 900px; width: 100%; max-height: 90vh; overflow: auto; box-shadow: var(--shadow-lg); position: relative; animation: slideUp .2s ease; transition: background .3s; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-close { position: absolute; top: 16px; right: 16px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; font-size: 20px; color: var(--muted); transition: background .3s, color .3s; }
+.modal-close:hover { color: var(--text); }
+.modal-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+@media (max-width: 720px) { .modal-inner { grid-template-columns: 1fr; } }
+
+/* Viewer (без 3D) */
+.viewer { background: var(--viewer-bg); padding: 40px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: 380px; position: relative; border-radius: 16px 0 0 16px; transition: background .3s; }
+@media (max-width: 720px) { .viewer { border-radius: 16px 16px 0 0; min-height: 300px; } }
+.viewer-nav { position: absolute; top: 16px; right: 60px; display: flex; gap: 6px; z-index: 2; }
+.nav-arrow { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-sm); display: grid; place-items: center; color: var(--muted); font-size: 15px; transition: color .15s, background .3s; }
+.nav-arrow:hover { color: var(--text); }
+
+/* ИЗМЕНЕНО: Увеличен максимальный размер картинки в модальном окне с 280px до 400px */
+.medal-img-full {
+  width: 100%; 
+  max-width: 400px; 
+  height: auto;
+  max-height: 400px;
+  object-fit: contain; 
+  filter: drop-shadow(0 16px 32px rgba(0,0,0,.25));
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ИЗМЕНЕНО: Заглушка в модалке тоже стала больше (320x320) */
+.medal-face-full {
+  width: 320px; height: 320px; position: relative; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; text-align: center; padding: 24px; line-height: 1.4; overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -10px 20px rgba(0,0,0,.2), inset 0 10px 20px rgba(255,255,255,.15), 0 16px 40px rgba(0,0,0,.25); 
+}
+
+/* Medal info */
+.medal-info { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.medal-info .era-badge { align-self: flex-start; padding: 4px 10px; font-size: 11px; }
+.medal-info h2 { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.medal-info .medal-sub { color: var(--muted); font-size: 15px; }
+.medal-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: border-color .3s; }
+.medal-specs dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.medal-specs dd { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.medal-info .desc { font-size: 15px; line-height: 1.65; }
+.medal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: all .15s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { opacity: .9; }
+.btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { border-color: var(--border-strong); }
+.btn-saved { background: var(--era-ussr); color: #fff; border: 1px solid var(--era-ussr); }
+.btn-danger { background: transparent; color: var(--era-ussr); border: 1px solid var(--era-ussr); }
+.btn-danger:hover { background: var(--era-ussr); color: #fff; }
+
+/* Modals for Shelves & Compare & Hall & Quiz */
+.modal-wide { max-width: 1000px; }
+.modal-header { padding: 24px 32px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.modal-header h2 { font-size: 24px; font-weight: 800; }
+.modal-content { padding: 24px 32px 32px; }
+.empty-state { text-align: center; padding: 40px; color: var(--muted); }
+
+/* Compare Table */
+.compare-table { width: 100%; border-collapse: collapse; text-align: left; }
+.compare-table th, .compare-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; width: 140px; }
+.compare-table td { font-size: 15px; font-weight: 500; }
+.compare-table tr:last-child td, .compare-table tr:last-child th { border-bottom: none; }
+.compare-item-header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.compare-item-header .medal-shape, .compare-item-header .medal-img-thumb { width: 60px; height: 60px; font-size: 7px; margin-bottom: 4px; padding: 6px; border-radius: 50%; object-fit: cover; }
+.btn-remove { font-size: 12px; color: var(--era-ussr); text-decoration: underline; background: none; border: none; cursor: pointer; padding: 0; }
+
+/* ====== QUIZ ====== */
+.quiz-container { display: flex; flex-direction: column; gap: 20px; max-width: 600px; margin: 0 auto; text-align: center; }
+.quiz-progress { font-size: 14px; color: var(--muted); font-weight: 600; }
+.quiz-question { font-size: 20px; font-weight: 700; line-height: 1.4; margin-bottom: 10px; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option { padding: 14px 20px; border-radius: 12px; background: var(--surface); border: 2px solid var(--border); font-size: 16px; font-weight: 500; transition: all .15s; text-align: left; }
+.quiz-option:hover { border-color: var(--accent); background: var(--surface-2); }
+.quiz-option.correct { background: #2b7a3b; color: #fff; border-color: #2b7a3b; }
+.quiz-option.wrong { background: var(--era-ussr); color: #fff; border-color: var(--era-ussr); }
+.quiz-option:disabled { cursor: default; pointer-events: none; }
+.quiz-result { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 40px 0; }
+.quiz-result h3 { font-size: 28px; font-weight: 800; }
+.quiz-result p { font-size: 18px; color: var(--muted); }
+.quiz-score { font-size: 48px; font-weight: 800; color: var(--accent); }
+
+/* ====== TOASTS ====== */
+.toast-container { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .25s; white-space: nowrap; }
+.toast.show { opacity: 1; transform: none; }
+.toast-success { background: #2b7a3b; color: #fff; }
+.toast-warn { background: var(--era-ussr); color: #fff; }
+
+/* ====== BACK TO TOP ====== */
+.back-to-top { position: fixed; bottom: 24px; right: 24px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); display: grid; place-items: center; font-size: 20px; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+footer { max-width: 1280px; margin: 0 auto; padding: 32px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); text-align: center; transition: border-color .3s; }
+
+/* ====== MOBILE ====== */
+@media (max-width: 640px) {
+  .header-inner { padding: 0 12px; gap: 8px; }
+  .logo span { display: none; }
+  .search { margin-left: 4px; }
+  .search input::placeholder { color: transparent; }
+  .hero { padding: 24px 16px 16px; }
+  .view { padding-left: 16px; padding-right: 16px; }
+  .modal-bg { padding: 8px; }
+  .modal { border-radius: 12px; }
+  .medal-info { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="resetFilters()">
+      <div class="logo-mark">М</div>
+      <span>Музей трёх эпох</span>
+    </div>
+    <div class="search">
+      <input type="search" id="search-input" placeholder="Найти награду, год… ( / )" aria-label="Поиск" oninput="handleSearch(this.value)">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="startQuiz()" aria-label="Квиз" title="Квиз">
+        <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      </button>
+      <button class="icon-btn" onclick="openRandomMedal()" aria-label="Случайная награда" title="Случайная награда">
+        <svg class="icon-svg" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Переключить тему" title="Тема">
+        <svg class="icon-svg" id="theme-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button class="icon-btn" onclick="openCompare()" aria-label="Сравнение" title="Сравнить награды">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3v18"></path><path d="M8 7h8"></path><path d="M4 21V13l4-6 4 6v8"></path><path d="M20 21V15l-4-4-4 4v6"></path></svg>
+        <span class="badge" id="compare-badge">0</span>
+      </button>
+      <button class="icon-btn" onclick="openShelves()" aria-label="Мои полки" title="Мои полки">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span class="badge" id="shelf-badge">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Медали России и СССР</h1>
+  <p>Четыре крыла музея. Выберите эпоху, чтобы перейти к каталогу, или проверьте свои знания в квизе.</p>
+  <div class="era-grid" id="era-grid">
+    <button class="era-card" data-era="all">
+      <div class="era-label">Все времена</div>
+      <div class="era-name">Все эпохи</div>
+      <div class="era-years">1698 — 2025</div>
+      <div class="era-count"><strong id="count-all">0</strong> экспонатов</div>
+    </button>
+    <button class="era-card" data-era="empire">
+      <div class="era-label">Крыло I</div>
+      <div class="era-name">Российская империя</div>
+      <div class="era-years">1698 — 1917</div>
+      <div class="era-count"><strong id="count-empire">0</strong> экспонатов</div>
+    </button>
+    <button class="era-card" data-era="ussr">
+      <div class="era-label">Крыло II</div>
+      <div class="era-name">СССР</div>
+      <div class="era-years">1917 — 1991</div>
+      <div class="era-count"><strong id="count-ussr">0</strong> экспонатов</div>
+    </button>
+    <button class="era-card" data-era="rf">
+      <div class="era-label">Крыло III</div>
+      <div class="era-name">Российская Федерация</div>
+      <div class="era-years">1991 — 2025</div>
+      <div class="era-count"><strong id="count-rf">0</strong> экспонатов</div>
+    </button>
+  </div>
+</section>
+
+<main class="view" style="padding-top: 32px;">
+  <div class="view-toolbar">
+    <div class="segmented" role="tablist">
+      <button class="active" data-view="catalog" role="tab">Каталог</button>
+      <button data-view="halls" role="tab">Залы</button>
+    </div>
+
+    <div class="filter-chips" id="filter-types">
+      <button class="chip active" data-filter="all">Все</button>
+      <button class="chip" data-filter="state">Государственные</button>
+      <button class="chip" data-filter="jubilee">Юбилейные</button>
+      <button class="chip" data-filter="departmental">Ведомственные</button>
+    </div>
+
+    <div class="filter-chips hidden" id="filter-eras">
+      <button class="chip active" data-hera="all">Все эпохи</button>
+      <button class="chip" data-hera="empire">Империя</button>
+      <button class="chip" data-hera="ussr">СССР</button>
+      <button class="chip" data-hera="rf">РФ</button>
+    </div>
+
+    <select class="sort-select" id="sort-select" aria-label="Сортировка" onchange="handleSort(this.value)">
+      <option value="default">По умолчанию</option>
+      <option value="year-asc">Год ↑</option>
+      <option value="year-desc">Год ↓</option>
+      <option value="name">По названию</option>
+    </select>
+
+    <div class="result-count" id="result-count"></div>
+  </div>
+
+  <div id="catalog-view" class="catalog"></div>
+  <div id="halls-view" class="halls" style="display:none;"></div>
+</main>
+
+<footer>
+  «Музей трёх эпох» — интерактивный гид.
+</footer>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+<button class="back-to-top" id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<!-- МОДАЛКА МЕДАЛИ -->
+<div class="modal-bg" id="medal-modal-bg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal('medal-modal-bg')" aria-label="Закрыть">×</button>
+    <div class="modal-inner">
+      <div class="viewer">
+        <div class="viewer-nav">
+          <button class="nav-arrow" onclick="navigateMedal(-1)" aria-label="Предыдущая" title="←">←</button>
+          <button class="nav-arrow" onclick="navigateMedal(1)" aria-label="Следующая" title="→">→</button>
+        </div>
+        <img id="modal-image" class="medal-img-full" src="" alt="Медаль" onerror="this.style.display='none'; document.getElementById('fallback-disc').style.display='flex';">
+        <div id="fallback-disc" class="medal-face-full" style="display:none;"></div>
+      </div>
+      <div class="medal-info">
+        <span class="era-badge" id="modal-era">—</span>
+        <h2 id="modal-title">—</h2>
+        <p class="medal-sub" id="modal-sub">—</p>
+        <dl class="medal-specs">
+          <div><dt>Год</dt><dd id="modal-year">—</dd></div>
+          <div><dt>Материал</dt><dd id="modal-material">—</dd></div>
+          <div><dt>Диаметр</dt><dd id="modal-diameter">—</dd></div>
+          <div><dt>Тип</dt><dd id="modal-type">—</dd></div>
+          <div><dt>Форма</dt><dd id="modal-shape">—</dd></div>
+          <div><dt>Способ ношения</dt><dd id="modal-ribbon">—</dd></div>
+        </dl>
+        <p class="desc" id="modal-desc">—</p>
+        <div class="medal-actions">
+          <button class="btn btn-primary" id="modal-btn-shelf" onclick="toggleShelfActive()">＋ На полку</button>
+          <button class="btn btn-secondary" id="modal-btn-compare" onclick="toggleCompareActive()">⚖ Сравнить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ПОЛОК -->
+<div class="modal-bg" id="shelves-modal-bg">
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal('shelves-modal-bg')" aria-label="Закрыть">×</button>
+    <div class="modal-header"><h2>Мои полки</h2></div>
+    <div class="modal-content" id="shelves-content"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА СРАВНЕНИЯ -->
+<div class="modal-bg" id="compare-modal-bg">
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal('compare-modal-bg')" aria-label="Закрыть">×</button>
+    <div class="modal-header">
+      <h2>Сравнение наград</h2>
+      <button class="btn btn-danger" id="compare-clear-btn" onclick="clearCompare()" style="display:none;">Очистить всё</button>
+    </div>
+    <div class="modal-content" id="compare-content"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ЗАЛОВ -->
+<div class="modal-bg" id="hall-modal-bg">
+  <div class="modal modal-wide" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal('hall-modal-bg')" aria-label="Закрыть">×</button>
+    <div class="modal-header"><h2 id="hall-modal-title">—</h2></div>
+    <div class="modal-content" id="hall-modal-content"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА КВИЗА -->
+<div class="modal-bg" id="quiz-modal-bg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal('quiz-modal-bg')" aria-label="Закрыть">×</button>
+    <div class="modal-header"><h2>🎯 Квиз: Знаток наград</h2></div>
+    <div class="modal-content" id="quiz-content"></div>
+  </div>
+</div>
+
+<script>
+/* ====== ДАННЫЕ ====== */
+const MEDALS = [
+  { id:'emp-1', era:'empire', name:'Орден Святого Апостола Андрея Первозванного', year:1698, type:'state', material:'Золото, эмаль', diameter:'50 мм', tone:'gold', shape:'cross', sub:'Высший орден Российской империи', ribbon:'На широкой голубой ленте через правое плечо', desc:'Учреждён Петром I. Высшая награда за выдающиеся заслуги перед государством. Знак ордена — крест с изображением святого Андрея, покрытый голубой эмалью.' },
+  { id:'emp-2', era:'empire', name:'Орден Святой Екатерины', year:1714, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'oval', sub:'Женский орден', ribbon:'На белой ленте с золотой каймой через правое плечо', desc:'Учреждён Петром I в честь супруги. Вручался за благотворительность и заслуги. Знак — овальный медальон с изображением святой Екатерины.' },
+  { id:'emp-3', era:'empire', name:'Орден Святого Георгия', year:1769, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'Высшая военная награда', ribbon:'На георгиевской (оранжево-чёрной) ленте', desc:'Учреждён Екатериной II. Вручался офицерам за выдающуюся храбрость. Знак — равноконечный крест с изображением святого Георгия в центре.' },
+  { id:'emp-4', era:'empire', name:'Орден Святого Владимира', year:1782, type:'state', material:'Золото, эмаль', diameter:'50 мм', tone:'gold', shape:'cross', sub:'За гражданские и военные заслуги', ribbon:'На ленте из чёрных и красных полос', desc:'Вручался за различные заслуги перед Отечеством. Имел 4 степени. Знак — крест с изображением святого Владимира, покрытый красной эмалью.' },
+  { id:'emp-5', era:'empire', name:'Орден Святой Анны', year:1735, type:'state', material:'Золото, эмаль', diameter:'40 мм', tone:'gold', shape:'cross', sub:'За военные и гражданские заслуги', ribbon:'На красной ленте с жёлтой каймой', desc:'Учреждён герцогом Голштинским, впоследствии стал российской наградой. Знак — крест с изображением святой Анны.' },
+  { id:'emp-6', era:'empire', name:'Орден Белого Орла', year:1831, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'За выдающиеся заслуги', ribbon:'На тёмно-синей ленте', desc:'Присоединён к российским орденам в 1831 году. Вручался за гражданские заслуги. Знак — двуглавый орёл на фоне креста.' },
+  { id:'emp-7', era:'empire', name:'Орден Святого Станислава', year:1765, type:'state', material:'Золото, эмаль', diameter:'40 мм', tone:'gold', shape:'cross', sub:'Младший орден в иерархии', ribbon:'На красной ленте с двумя белыми полосами', desc:'Вручался за различные заслуги, часто чиновникам и военным. Знак — крест с изображением святого Станислава.' },
+  { id:'emp-8', era:'empire', name:'Георгиевский крест', year:1807, type:'state', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'cross', sub:'Знак отличия Военного ордена', ribbon:'На георгиевской ленте', desc:'Учреждён для награждения нижних чинов за храбрость. Имел 4 степени.' },
+  { id:'emp-9', era:'empire', name:'Медаль «За взятие Парижа»', year:1814, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'В память о вступлении в Париж', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'Для участников заграничных походов 1813–1814 гг. На лицевой стороне — профиль Александра I.' },
+  { id:'emp-10', era:'empire', name:'Медаль «В память Крымской войны»', year:1856, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'1853—1856', ribbon:'На георгиевской ленте', desc:'Награждались участники Крымской войны. Учреждена в память о событиях Восточной войны.' },
+  { id:'emp-11', era:'empire', name:'Медаль «За усердие»', year:1801, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На ленте ордена Святого Станислава', desc:'Вручалась нижним чинам и гражданским лицам за усердную службу. Существовало множество вариантов.' },
+  { id:'emp-12', era:'empire', name:'Медаль «За спасение погибавших»', year:1822, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На ленте ордена Святого Владимира', desc:'Вручалась за спасение утопающих, при пожарах. Одна из старейших российских медалей за гражданскую доблесть.' },
+  { id:'emp-13', era:'empire', name:'Крест «За Порт-Артур»', year:1904, type:'jubilee', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'cross', sub:'Русско-японская война', ribbon:'На георгиевской ленте', desc:'Учреждён для участников обороны Порт-Артура.' },
+  { id:'emp-14', era:'empire', name:'Медаль «В память 300-летия Дома Романовых»', year:1913, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Юбилейная', ribbon:'На ленте дома Романовых (бело-оранжево-чёрной)', desc:'Вручалась широкому кругу лиц. На лицевой стороне — портреты Михаила Фёдоровича и Николая II.' },
+  { id:'emp-15', era:'empire', name:'Георгиевская медаль «За храбрость»', year:1878, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Для нижних чинов', ribbon:'На георгиевской ленте', desc:'Вручалась за проявленную храбрость в военное время.' },
+  { id:'emp-16', era:'empire', name:'Медаль «За труды по освобождению крестьян»', year:1861, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Реформа 1861 года', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'Для лиц, участвовавших в подготовке крестьянской реформы. Учреждена Александром II.' },
+  { id:'emp-17', era:'empire', name:'Медаль «За поход в Китай»', year:1901, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Подавление боксёрского восстания', ribbon:'На ленте ордена Святого Георгия', desc:'Участникам похода в Китай 1900-1901 гг. Учреждена в период правления Николая II.' },
+  { id:'emp-18', era:'empire', name:'Медаль «В память 200-летия Полтавской победы»', year:1909, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Юбилейная', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'В честь 200-летия победы под Полтавой. Награждались воинские чины и потомки участников сражения.' },
+  { id:'emp-19', era:'empire', name:'Медаль «За храбрость, оказанную при взятии Очакова»', year:1788, type:'state', material:'Серебро', diameter:'40×30 мм', tone:'silver', shape:'oval', sub:'Русско-турецкая война', ribbon:'На георгиевской ленте', desc:'Учреждена Екатериной II для нижних чинов. Имела необычную овальную форму, вытянутую по вертикали.' },
+  { id:'emp-20', era:'empire', name:'Медаль «За взятие Праги»', year:1794, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'square', sub:'Подавление восстания Костюшко', ribbon:'На ленте ордена Святого Владимира', desc:'Учреждена Екатериной II. Солдатская медаль имела квадратную форму — редкий пример в российской наградной практике.' },
+  { id:'emp-21', era:'empire', name:'Медаль «Победителю над пруссаками»', year:1759, type:'jubilee', material:'Серебро', diameter:'35×28 мм', tone:'silver', shape:'rhombus', sub:'Семилетняя война', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'Учреждена императрицей Елизаветой Петровной. Имела ромбовидную форму с закруглёнными краями. Вручалась участникам сражения при Кунерсдорфе.' },
+  { id:'emp-22', era:'empire', name:'Медаль «В память 100-летия Отечественной войны 1812 года»', year:1912, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Юбилейная', ribbon:'На ленте ордена Святого Владимира', desc:'Учреждена Николаем II. Награждались военные чины и потомки участников войны.' },
+  { id:'emp-23', era:'empire', name:'Медаль «За оборону Севастополя»', year:1856, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Крымская война', ribbon:'На георгиевской ленте', desc:'Для участников обороны Севастополя 1854—1855 гг. Одна из самых массовых наград Крымской войны.' },
+  { id:'emp-24', era:'empire', name:'Медаль «В память 50-летия обороны Севастополя»', year:1904, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Юбилейная', ribbon:'На георгиевской ленте', desc:'Учреждена в честь 50-летия обороны. Вручалась ветеранам и участникам событий.' },
+  { id:'emp-25', era:'empire', name:'Медаль «За усмирение польского мятежа»', year:1864, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'1863—1864', ribbon:'На ленте ордена Святого Владимира', desc:'Для участников подавления восстания 1863 года. Учреждена Александром II.' },
+  { id:'emp-26', era:'empire', name:'Медаль «За покорение Чечни и Дагестана»', year:1860, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Кавказская война', ribbon:'На ленте ордена Святого Георгия', desc:'Учреждена Александром II. Вручалась участникам завершающего этапа Кавказской войны.' },
+  { id:'emp-27', era:'empire', name:'Медаль «За взятие штурмом Ахульго»', year:1839, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Кавказская война', ribbon:'На георгиевской ленте', desc:'Учреждена Николаем I. Награждались участники штурма крепости Ахульго.' },
+  { id:'emp-28', era:'empire', name:'Медаль «За отличие в морской войне»', year:1856, type:'departmental', material:'Бронза', diameter:'30 мм', tone:'bronze', shape:'circle', sub:'Морское ведомство', ribbon:'На владимирской ленте', desc:'Вручалась чинам морского ведомства за отличие в Крымской войне.' },
+  { id:'emp-29', era:'empire', name:'Медаль «За храбрость» (для азиатских народов)', year:1856, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Для инородцев', ribbon:'На георгиевской ленте', desc:'Учреждена для награждения лиц «азиатского происхождения» за храбрость. Имела несколько степеней.' },
+  { id:'emp-30', era:'empire', name:'Медаль «За спасение утопающих»', year:1873, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'oval', sub:'Ведомственная награда', ribbon:'На ленте ордена Святой Анны', desc:'Учреждена для награждения за спасение людей на водах. Овальная форма — одна из редких в российской наградной системе.' },
+  { id:'emp-31', era:'empire', name:'Медаль «За труды по первой всеобщей переписи населения»', year:1897, type:'departmental', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Перепись 1897 года', ribbon:'На ленте ордена Святого Александра Невского', desc:'Вручалась лицам, участвовавшим в проведении первой всеобщей переписи населения Российской империи.' },
+  { id:'emp-32', era:'empire', name:'Медаль «В память коронации Николая II»', year:1896, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Коронационная', ribbon:'На ленте дома Романовых', desc:'Вручалась участникам коронационных торжеств 1896 года.' },
+  { id:'emp-33', era:'empire', name:'Знак отличия ордена Святой Анны', year:1797, type:'state', material:'Золото, эмаль', diameter:'30 мм', tone:'gold', shape:'circle', sub:'Наградной знак', ribbon:'Носился на холодном оружии (темляке)', desc:'Учреждён Павлом I. Знак представлял собой круглый медальон с красным крестом.' },
+  { id:'emp-34', era:'empire', name:'Медаль «За храбрость» (Георгиевская)', year:1913, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Георгиевская медаль', ribbon:'На георгиевской ленте', desc:'Учреждена в 1913 году. Вручалась нижним чинам за храбрость. Имела 4 степени.' },
+  { id:'emp-35', era:'empire', name:'Медаль «За оборону Порт-Артура»', year:1904, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Русско-японская война', ribbon:'На георгиевской ленте', desc:'Учреждена для участников обороны Порт-Артура. Награждались защитники крепости.' },
+  { id:'emp-36', era:'empire', name:'Медаль «За поход в Венгрию»', year:1849, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Подавление революции 1848—1849', ribbon:'На ленте ордена Святого Владимира', desc:'Учреждена Николаем I. Вручалась участникам похода в Венгрию для подавления революции.' },
+  { id:'emp-37', era:'empire', name:'Медаль «В память 100-летия Бородинского сражения»', year:1912, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Юбилейная', ribbon:'На ленте ордена Святого Владимира', desc:'Учреждена Николаем II в честь 100-летия Бородинской битвы.' },
+  { id:'emp-38', era:'empire', name:'Медаль «За взятие Измаила»', year:1790, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Русско-турецкая война', ribbon:'На георгиевской ленте', desc:'Учреждена Екатериной II. Вручалась офицерам и нижним чинам за штурм крепости Измаил.' },
+  { id:'emp-39', era:'empire', name:'Медаль «За победу при Чесме»', year:1770, type:'state', material:'Серебро', diameter:'38 мм', tone:'silver', shape:'circle', sub:'Русско-турецкая война', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'Учреждена Екатериной II для участников Чесменского сражения.' },
+  { id:'emp-40', era:'empire', name:'Медаль «За храбрость на водах Очаковских»', year:1788, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Русско-турецкая война', ribbon:'На георгиевской ленте', desc:'Учреждена для участников морских сражений под Очаковом.' },
+  { id:'emp-41', era:'empire', name:'Медаль «В память 1000-летия России»', year:1862, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Юбилейная', ribbon:'На ленте ордена Святого Андрея Первозванного', desc:'Учреждена Александром II в честь 1000-летия призвания варягов на Русь.' },
+  { id:'emp-42', era:'empire', name:'Медаль «За усмирение Венгрии»', year:1849, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Подавление революции', ribbon:'На ленте ордена Святого Владимира', desc:'Для участников подавления венгерской революции 1848-1849 годов.' },
+  { id:'emp-43', era:'empire', name:'Крест «За службу на Кавказе»', year:1864, type:'jubilee', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'cross', sub:'Кавказская война', ribbon:'На георгиевской ленте', desc:'Учреждён для награждения лиц, участвовавших в Кавказской войне.' },
+  { id:'emp-44', era:'empire', name:'Медаль «За поход в Хиву»', year:1873, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Хивинский поход', ribbon:'На ленте ордена Святого Георгия', desc:'Для участников Хивинского похода 1873 года.' },
+  { id:'emp-45', era:'empire', name:'Медаль «За взятие Геок-Тепе»', year:1881, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Ахалтекинская экспедиция', ribbon:'На ленте ордена Святого Георгия', desc:'Вручалась участникам штурма крепости Геок-Тепе.' },
+  { id:'emp-46', era:'empire', name:'Медаль «За поход в Коканд»', year:1876, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Кокандский поход', ribbon:'На ленте ордена Святого Георгия', desc:'Для участников покорения Кокандского ханства.' },
+  { id:'emp-47', era:'empire', name:'Медаль «За усердную службу»', year:1801, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'circle', sub:'Для нижних чинов', ribbon:'На ленте ордена Святой Анны', desc:'Вручалась нижним чинам за беспорочную службу.' },
+  { id:'emp-48', era:'empire', name:'Медаль «За спасение на водах»', year:1873, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'circle', sub:'Морское ведомство', ribbon:'На ленте ордена Святой Анны', desc:'Вручалась за спасение людей на водных объектах.' },
+  { id:'emp-49', era:'empire', name:'Медаль «За труды по устройству крестьян в Царстве Польском»', year:1864, type:'jubilee', material:'Бронза', diameter:'28 мм', tone:'bronze', shape:'circle', sub:'Реформа в Польше', ribbon:'На ленте ордена Святого Владимира', desc:'Для лиц, участвовавших в проведении крестьянской реформы в Царстве Польском.' },
+  { id:'emp-50', era:'empire', name:'Медаль «За усердие» (на ленте Св. Станислава)', year:1801, type:'departmental', material:'Серебро', diameter:'30 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На ленте ордена Святого Станислава', desc:'Разновидность медали «За усердие» для награждения чиновников.' },
+  { id:'emp-51', era:'empire', name:'Медаль «За поход в Азию»', year:1839, type:'jubilee', material:'Серебро', diameter:'28 мм', tone:'silver', shape:'circle', sub:'Хивинский поход', ribbon:'На ленте ордена Святого Владимира', desc:'Вручалась участникам неудачного Хивинского похода 1839 года.' },
+  { id:'emp-52', era:'empire', name:'Знак отличия «Беспорочная служба»', year:1827, type:'departmental', material:'Золото', diameter:'30 мм', tone:'gold', shape:'circle', sub:'Ведомственный знак', ribbon:'На ленте ордена Святой Анны', desc:'Вручался чиновникам за беспорочную службу.' },
+
+  { id:'ussr-1', era:'ussr', name:'Орден Ленина', year:1930, type:'state', material:'Платина, золото, эмаль', diameter:'45 мм', tone:'gold', shape:'circle', sub:'Высшая награда СССР', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручался за выдающиеся заслуги. Знак — круглый портрет Ленина на фоне трактора и завода.' },
+  { id:'ussr-2', era:'ussr', name:'Орден «Победа»', year:1943, type:'state', material:'Платина, золото, бриллианты, эмаль', diameter:'72 мм', tone:'gold', shape:'star', sub:'Высший военный орден', ribbon:'На левой стороне груди на штифте', desc:'Для лиц высшего командного состава. Выполнен в виде пятиконечной рубиновой звезды, окаймлённой 147 бриллиантами.' },
+  { id:'ussr-3', era:'ussr', name:'Орден Красного Знамени', year:1924, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'circle', sub:'За особую храбрость', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Боевая награда за особую храбрость и мужество. Знак — круглый медальон с изображением серпа и молота.' },
+  { id:'ussr-4', era:'ussr', name:'Орден Красной Звезды', year:1930, type:'state', material:'Серебро, эмаль', diameter:'47 мм', tone:'silver', shape:'star', sub:'За заслуги в обороне', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'За личные заслуги в бою и в мирное время. Представляет собой покрытую рубиново-красной эмалью пятиконечную звезду.' },
+  { id:'ussr-5', era:'ussr', name:'Орден Отечественной войны', year:1942, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'За боевые подвиги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Первая награда, учреждённая в годы ВОВ. В основе — пятиконечная штраловая звезда.' },
+  { id:'ussr-6', era:'ussr', name:'Орден Славы', year:1943, type:'state', material:'Серебро, эмаль', diameter:'46 мм', tone:'silver', shape:'star', sub:'Солдатский орден', ribbon:'На левой стороне груди на пятиугольной колодке с георгиевской лентой', desc:'Вручался лицам рядового и сержантского состава. Знак — пятиконечная звезда с круглым медальоном в центре.' },
+  { id:'ussr-7', era:'ussr', name:'Орден Суворова', year:1942, type:'state', material:'Платина, серебро, эмаль', diameter:'50 мм', tone:'gold', shape:'star', sub:'Полководческий орден', ribbon:'На правой стороне груди на штифте', desc:'За успешное проведение наступательных операций. Знак — пятиконечная звезда с профилем Суворова в центре.' },
+  { id:'ussr-8', era:'ussr', name:'Орден Кутузова', year:1942, type:'state', material:'Серебро, эмаль', diameter:'50 мм', tone:'silver', shape:'star', sub:'Полководческий орден', ribbon:'На правой стороне груди на штифте', desc:'За успешное проведение оборонительных операций. Знак — пятиконечная звезда с профилем Кутузова.' },
+  { id:'ussr-9', era:'ussr', name:'Медаль «За оборону Москвы»', year:1944, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Битва за Москву', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Для участников обороны Москвы. Учреждена в 1944 году.' },
+  { id:'ussr-10', era:'ussr', name:'Медаль «За оборону Сталинграда»', year:1942, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Сталинградская битва', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Для участников обороны Сталинграда. Одна из самых массовых медалей ВОВ.' },
+  { id:'ussr-11', era:'ussr', name:'Медаль «За взятие Берлина»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Штурм Берлина', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Для участников штурма Берлина.' },
+  { id:'ussr-12', era:'ussr', name:'Медаль «За Победу над Германией»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'ВОВ 1941—1945', ribbon:'На левой стороне груди на пятиугольной колодке с оранжево-чёрной лентой', desc:'Самая массовая медаль СССР. Вручалась всем участникам Великой Отечественной войны.' },
+  { id:'ussr-13', era:'ussr', name:'Медаль «За трудовую доблесть»', year:1938, type:'departmental', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'circle', sub:'За самоотверженный труд', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вторая по массовости трудовая медаль. Учреждена для награждения за ударный труд.' },
+  { id:'ussr-14', era:'ussr', name:'Медаль «За освоение целинных земель»', year:1956, type:'departmental', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Трудовая награда', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Для участников освоения целины.' },
+  { id:'ussr-15', era:'ussr', name:'Медаль «Ветеран труда»', year:1974, type:'departmental', material:'Латунь', diameter:'34 мм', tone:'gold', shape:'circle', sub:'За долголетний труд', ribbon:'На левой стороне груди на пятиугольной колодке с серой лентой', desc:'Для рабочих и служащих за трудовые заслуги.' },
+  { id:'ussr-16', era:'ussr', name:'Медаль «За освоение недр Западной Сибири»', year:1978, type:'departmental', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Трудовая награда', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'За заслуги в освоении сибирских месторождений.' },
+  { id:'ussr-17', era:'ussr', name:'Медаль «В память 1500-летия Киева»', year:1982, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Юбилейная', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручалась жителям города и лицам, внёсшим вклад в его развитие.' },
+  { id:'ussr-18', era:'ussr', name:'Знак «Отличник соцсоревнования»', year:1955, type:'departmental', material:'Бронза', diameter:'30 мм', tone:'bronze', shape:'circle', sub:'Ведомственный знак', ribbon:'На груди на штифте', desc:'Вручался передовикам производства.' },
+  { id:'ussr-19', era:'ussr', name:'Орден Октябрьской Революции', year:1967, type:'state', material:'Серебро, золото, эмаль', diameter:'43 мм', tone:'silver', shape:'star', sub:'За революционные заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Учреждён к 50-летию Октябрьской революции. Знак — пятиконечная звезда с изображением крейсера «Авроры» в центре.' },
+  { id:'ussr-20', era:'ussr', name:'Орден Дружбы Народов', year:1972, type:'state', material:'Серебро, эмаль', diameter:'44 мм', tone:'silver', shape:'star', sub:'За укрепление дружбы народов', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Учреждён в честь 50-летия СССР. Знак — пятиконечная звезда с изображением серпа и молота в центре.' },
+  { id:'ussr-21', era:'ussr', name:'Орден «Знак Почёта»', year:1935, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'circle', sub:'За трудовые заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с розовой лентой', desc:'Вручался за высокие достижения в производстве, науке, культуре. Знак — круглый медальон с изображением рабочего и колхозницы.' },
+  { id:'ussr-22', era:'ussr', name:'Орден Трудового Красного Знамени', year:1928, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'circle', sub:'За трудовые заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручался за выдающиеся трудовые достижения. Знак — круглый медальон с изображением серпа и молота на фоне заводов.' },
+  { id:'ussr-23', era:'ussr', name:'Медаль «За боевые заслуги»', year:1938, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'За боевые заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с серой лентой', desc:'Вручалась за умелые, инициативные и смелые действия в бою.' },
+  { id:'ussr-24', era:'ussr', name:'Медаль «За отвагу»', year:1938, type:'state', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'circle', sub:'За личное мужество', ribbon:'На левой стороне груди на пятиугольной колодке с серой лентой', desc:'Вручалась за личное мужество и отвагу, проявленные при защите Отечества.' },
+  { id:'ussr-25', era:'ussr', name:'Медаль Ушакова', year:1944, type:'state', material:'Серебро, эмаль', diameter:'36 мм', tone:'silver', shape:'circle', sub:'Морская награда', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручалась за мужество и отвагу, проявленные в морских сражениях.' },
+  { id:'ussr-26', era:'ussr', name:'Медаль Нахимова', year:1944, type:'state', material:'Бронза', diameter:'36 мм', tone:'bronze', shape:'circle', sub:'Морская награда', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручалась за отличия в морских боях.' },
+  { id:'ussr-27', era:'ussr', name:'Медаль «Партизану Отечественной войны»', year:1943, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Партизанская награда', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручалась партизанам и подпольщикам за заслуги в борьбе против фашистов.' },
+  { id:'ussr-28', era:'ussr', name:'Медаль «За оборону Ленинграда»', year:1942, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Блокада Ленинграда', ribbon:'На левой стороне груди на пятиугольной колодке с оливковой лентой', desc:'Для участников обороны Ленинграда.' },
+  { id:'ussr-29', era:'ussr', name:'Медаль «За оборону Одессы»', year:1942, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Оборона Одессы', ribbon:'На левой стороне груди на пятиугольной колодке с оливковой лентой', desc:'Для участников обороны Одессы 1941 года.' },
+  { id:'ussr-30', era:'ussr', name:'Медаль «За оборону Севастополя»', year:1942, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Оборона Севастополя', ribbon:'На левой стороне груди на пятиугольной колодке с оливковой лентой', desc:'Для участников обороны Севастополя 1941—1942 гг.' },
+  { id:'ussr-31', era:'ussr', name:'Медаль «За оборону Кавказа»', year:1944, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Битва за Кавказ', ribbon:'На левой стороне груди на пятиугольной колодке с оливковой лентой', desc:'Для участников обороны Кавказа.' },
+  { id:'ussr-32', era:'ussr', name:'Медаль «За оборону Советского Заполярья»', year:1944, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Оборона Заполярья', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Для участников обороны Заполярья.' },
+  { id:'ussr-33', era:'ussr', name:'Медаль «За взятие Будапешта»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Будапештская операция', ribbon:'На левой стороне груди на пятиугольной колодке с оранжевой лентой', desc:'Для участников штурма Будапешта.' },
+  { id:'ussr-34', era:'ussr', name:'Медаль «За взятие Кёнигсберга»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Кёнигсбергская операция', ribbon:'На левой стороне груди на пятиугольной колодке с красно-зелёной лентой', desc:'Для участников штурма Кёнигсберга.' },
+  { id:'ussr-35', era:'ussr', name:'Медаль «За взятие Вены»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Венская операция', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Для участников штурма Вены.' },
+  { id:'ussr-36', era:'ussr', name:'Медаль «За освобождение Белграда»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Белградская операция', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Для участников освобождения Белграда.' },
+  { id:'ussr-37', era:'ussr', name:'Медаль «За освобождение Варшавы»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Варшавская операция', ribbon:'На левой стороне груди на пятиугольной колодке с сине-красной лентой', desc:'Для участников освобождения Варшавы.' },
+  { id:'ussr-38', era:'ussr', name:'Медаль «За освобождение Праги»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Пражская операция', ribbon:'На левой стороне груди на пятиугольной колодке с сиреневой лентой', desc:'Для участников освобождения Праги.' },
+  { id:'ussr-39', era:'ussr', name:'Медаль «За доблестный труд в Великой Отечественной войне»', year:1945, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Трудовой подвиг', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручалась труженикам тыла за самоотверженный труд в годы войны.' },
+  { id:'ussr-40', era:'ussr', name:'Медаль «В память 800-летия Москвы»', year:1947, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Юбилейная', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Учреждена в честь 800-летия Москвы.' },
+  { id:'ussr-41', era:'ussr', name:'Медаль «В память 250-летия Ленинграда»', year:1957, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Юбилейная', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Учреждена в честь 250-летия Ленинграда.' },
+  { id:'ussr-42', era:'ussr', name:'Медаль «За укрепление боевого содружества»', year:1980, type:'departmental', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручалась военнослужащим за укрепление боевого содружества.' },
+  { id:'ussr-43', era:'ussr', name:'Орден Богдана Хмельницкого', year:1943, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'Полководческий орден', ribbon:'На правой стороне груди на штифте', desc:'Учреждён в годы ВОВ для награждения военачальников и партизан.' },
+  { id:'ussr-44', era:'ussr', name:'Орден Ушакова', year:1944, type:'state', material:'Платина, эмаль', diameter:'50 мм', tone:'gold', shape:'star', sub:'Морской орден', ribbon:'На правой стороне груди на штифте', desc:'Вручался офицерам ВМФ за выдающиеся успехи в морских операциях.' },
+  { id:'ussr-45', era:'ussr', name:'Орден Нахимова', year:1944, type:'state', material:'Серебро, эмаль', diameter:'50 мм', tone:'silver', shape:'star', sub:'Морской орден', ribbon:'На правой стороне груди на штифте', desc:'Вручался офицерам ВМФ за успешное проведение морских операций.' },
+  { id:'ussr-46', era:'ussr', name:'Орден «Материнская слава»', year:1944, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'circle', sub:'За воспитание детей', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Награждались матери, воспитавшие 7 и более детей.' },
+  { id:'ussr-47', era:'ussr', name:'Медаль «Медаль материнства»', year:1944, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'За воспитание детей', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Награждались матери, воспитавшие 5 или 6 детей.' },
+  { id:'ussr-48', era:'ussr', name:'Медаль «За восстановление угольных шахт Донбасса»', year:1947, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Восстановление Донбасса', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручалась за выдающиеся трудовые заслуги в восстановлении шахт.' },
+  { id:'ussr-49', era:'ussr', name:'Медаль «За восстановление предприятий чёрной металлургии Юга»', year:1948, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Восстановление металлургии', ribbon:'На левой стороне груди на пятиугольной колодке с оранжевой лентой', desc:'Вручалась за трудовые заслуги в восстановлении металлургии.' },
+  { id:'ussr-50', era:'ussr', name:'Медаль «За строительство Байкало-Амурской магистрали»', year:1976, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Строительство БАМа', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручалась активным участникам строительства БАМа.' },
+  { id:'ussr-51', era:'ussr', name:'Орден «За личное мужество»', year:1988, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'За личное мужество', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Учреждён для награждения за личное мужество и отвагу.' },
+  { id:'ussr-52', era:'ussr', name:'Медаль «За отличную службу по охране общественного порядка»', year:1950, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручалась сотрудникам милиции за отличную службу.' },
+
+  { id:'rf-1', era:'rf', name:'Орден Святого Апостола Андрея Первозванного', year:1998, type:'state', material:'Золото, эмаль', diameter:'50 мм', tone:'gold', shape:'cross', sub:'Высший орден РФ', ribbon:'На широкой голубой ленте через правое плечо', desc:'Восстановлен как высшая государственная награда. Знак — крест с изображением святого Андрея.' },
+  { id:'rf-2', era:'rf', name:'Орден Святого Георгия', year:1992, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'Военная награда', ribbon:'На георгиевской ленте', desc:'Восстановлен для награждения за проведение боевых операций. Знак — равноконечный крест.' },
+  { id:'rf-3', era:'rf', name:'Орден «За заслуги перед Отечеством»', year:1994, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'Высшая государственная награда', ribbon:'На шейной ленте или на плечевой ленте', desc:'За особо выдающиеся заслуги перед государством. Знак — крест с изображением двуглавого орла.' },
+  { id:'rf-4', era:'rf', name:'Орден Александра Невского', year:2010, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'За заслуги в обороне страны', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'За особые личные заслуги перед Отечеством. Знак — пятиконечная звезда с профилем Александра Невского.' },
+  { id:'rf-5', era:'rf', name:'Орден Мужества', year:1994, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'За самоотверженность', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'За проявленное мужество в экстремальных ситуациях. Знак — крест с изображением двуглавого орла.' },
+  { id:'rf-6', era:'rf', name:'Орден Жукова', year:1994, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'За мужество и отвагу', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за отвагу и самоотверженность в условиях, сопряжённых с риском для жизни.' },
+  { id:'rf-7', era:'rf', name:'Орден «Родительская слава»', year:2008, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'За воспитание детей', ribbon:'На левой стороне груди на пятиугольной колодке с розовой лентой', desc:'Награждаются родители, воспитывающие семь и более детей.' },
+  { id:'rf-8', era:'rf', name:'Медаль ордена «За заслуги перед Отечеством» II ст.', year:1994, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Государственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за особые заслуги в различных сферах. Имеет форму круга с выпуклым бортиком.' },
+  { id:'rf-9', era:'rf', name:'Медаль «За отвагу»', year:1994, type:'state', material:'Серебро', diameter:'34 мм', tone:'silver', shape:'circle', sub:'За личное мужество', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'За личное мужество и отвагу, проявленные при защите Отечества.' },
+  { id:'rf-10', era:'rf', name:'Медаль «За отличие в охране общественного порядка»', year:1994, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'МВД России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Для сотрудников органов внутренних дел.' },
+  { id:'rf-11', era:'rf', name:'Медаль «За отвагу на пожаре»', year:2017, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'МЧС России', ribbon:'На левой стороне груди на пятиугольной колодке с оранжевой лентой', desc:'За мужество при тушении пожаров.' },
+  { id:'rf-12', era:'rf', name:'Медаль «За заслуги в освоении космоса»', year:2010, type:'departmental', material:'Золото', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Роскосмос', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'За заслуги в освоении космоса.' },
+  { id:'rf-13', era:'rf', name:'Медаль «За заслуги в культуре и искусстве»', year:2021, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минкультуры РФ', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'За достижения в области культуры.' },
+  { id:'rf-14', era:'rf', name:'Медаль «В память 1000-летия Казани»', year:2005, type:'jubilee', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Юбилейная', ribbon:'На левой стороне груди на пятиугольной колодке с белой лентой', desc:'За вклад в развитие города.' },
+  { id:'rf-15', era:'rf', name:'Юбилейная медаль «75 лет Победы»', year:2020, type:'jubilee', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'1941 — 1945', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручалась ветеранам к 75-летию Победы.' },
+  { id:'rf-16', era:'rf', name:'Медаль «За участие в параде Победы»', year:2000, type:'departmental', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Минобороны РФ', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается участникам парадов на Красной площади.' },
+  { id:'rf-17', era:'rf', name:'Медаль «За возвращение Крыма»', year:2014, type:'departmental', material:'Латунь', diameter:'32 мм', tone:'gold', shape:'circle', sub:'Минобороны РФ', ribbon:'На левой стороне груди на пятиугольной колодке с оранжево-чёрной лентой', desc:'Ведомственная медаль за события 2014 года в Крыму.' },
+  { id:'rf-18', era:'rf', name:'Медаль «За спасение жизни на водах»', year:1996, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'МЧС России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'За спасение людей на водных объектах.' },
+  { id:'rf-19', era:'rf', name:'Орден «За доблестный труд»', year:2024, type:'state', material:'Золото, эмаль', diameter:'45 мм', tone:'gold', shape:'cross', sub:'За трудовые заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Учреждён в 2024 году. Вручается за выдающиеся трудовые достижения.' },
+  { id:'rf-20', era:'rf', name:'Орден Пирогова', year:2020, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'За медицинские заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Учреждён в 2020 году. Вручается за заслуги в области медицины.' },
+  { id:'rf-21', era:'rf', name:'Орден Почёта', year:1994, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'За заслуги в различных сферах', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за высокие достижения в государственной и общественной деятельности.' },
+  { id:'rf-22', era:'rf', name:'Орден Дружбы', year:1994, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'За укрепление дружбы', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за укрепление дружбы и сотрудничества между народами.' },
+  { id:'rf-23', era:'rf', name:'Медаль Суворова', year:1994, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Военная награда', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается военнослужащим за мужество и отвагу.' },
+  { id:'rf-24', era:'rf', name:'Медаль Нестерова', year:1994, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'За заслуги в авиации', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручается за заслуги в области авиации.' },
+  { id:'rf-25', era:'rf', name:'Медаль Пушкина', year:1999, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'За заслуги в культуре', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за заслуги в области культуры, просвещения, литературы.' },
+  { id:'rf-26', era:'rf', name:'Медаль «За отличие в охране государственной границы»', year:1994, type:'state', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Пограничная служба', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в охране государственной границы.' },
+  { id:'rf-27', era:'rf', name:'Медаль «За заслуги в обеспечении безопасности»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'ФСБ России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за заслуги в обеспечении безопасности.' },
+  { id:'rf-28', era:'rf', name:'Медаль «За заслуги в разведке»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'СВР России', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в разведывательной деятельности.' },
+  { id:'rf-29', era:'rf', name:'Медаль «За заслуги в военной разведке»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'ГРУ ГШ', ribbon:'На левой стороне груди на пятиугольной колодке с оранжевой лентой', desc:'Вручается за заслуги в военной разведке.' },
+  { id:'rf-30', era:'rf', name:'Медаль «За заслуги в области юстиции»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минюст России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за заслуги в области юстиции.' },
+  { id:'rf-31', era:'rf', name:'Медаль «За заслуги в области образования»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минобрнауки России', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в области образования.' },
+  { id:'rf-32', era:'rf', name:'Медаль «За заслуги в области здравоохранения»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минздрав России', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за заслуги в области здравоохранения.' },
+  { id:'rf-33', era:'rf', name:'Медаль «За заслуги в области сельского хозяйства»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минсельхоз России', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в области сельского хозяйства.' },
+  { id:'rf-34', era:'rf', name:'Медаль «За заслуги в области транспорта»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минтранс России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за заслуги в области транспорта.' },
+  { id:'rf-35', era:'rf', name:'Медаль «За заслуги в области строительства»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минстрой России', ribbon:'На левой стороне груди на пятиугольной колодке с оранжевой лентой', desc:'Вручается за заслуги в области строительства.' },
+  { id:'rf-36', era:'rf', name:'Медаль «За заслуги в области науки и техники»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минобрнауки России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за заслуги в области науки и техники.' },
+  { id:'rf-37', era:'rf', name:'Орден Ушакова', year:2010, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'Морская награда', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручается офицерам ВМФ за выдающиеся успехи в морских операциях.' },
+  { id:'rf-38', era:'rf', name:'Орден Кутузова', year:2010, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'Военная награда', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за успешное проведение оборонительных операций.' },
+  { id:'rf-39', era:'rf', name:'Орден Нахимова', year:2010, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'cross', sub:'Морская награда', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручается офицерам ВМФ за успешное проведение морских операций.' },
+  { id:'rf-40', era:'rf', name:'Медаль «За отличие в морской деятельности»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минобороны РФ', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручается за отличие в морской деятельности.' },
+  { id:'rf-41', era:'rf', name:'Медаль «За заслуги в области обороны»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минобороны РФ', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за заслуги в области обороны.' },
+  { id:'rf-42', era:'rf', name:'Медаль «За отличие в службе» (МВД)', year:1994, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'МВД России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается сотрудникам МВД за отличие в службе.' },
+  { id:'rf-43', era:'rf', name:'Медаль «За доблесть в службе» (МВД)', year:1994, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'МВД России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается сотрудникам МВД за доблесть в службе.' },
+  { id:'rf-44', era:'rf', name:'Медаль «За заслуги в укреплении законности»', year:1994, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Прокуратура РФ', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается работникам прокуратуры за заслуги в укреплении законности.' },
+  { id:'rf-45', era:'rf', name:'Медаль «За безупречную службу»', year:1994, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за безупречную службу в различных ведомствах.' },
+  { id:'rf-46', era:'rf', name:'Медаль «За заслуги в развитии местного самоуправления»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в развитии местного самоуправления.' },
+  { id:'rf-47', era:'rf', name:'Медаль «За заслуги в области физической культуры и спорта»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минспорт России', ribbon:'На левой стороне груди на пятиугольной колодке с синей лентой', desc:'Вручается за заслуги в области физической культуры и спорта.' },
+  { id:'rf-48', era:'rf', name:'Медаль «За заслуги в области туризма»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в области туризма.' },
+  { id:'rf-49', era:'rf', name:'Медаль «За заслуги в области экологии»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Минприроды России', ribbon:'На левой стороне груди на пятиугольной колодке с зелёной лентой', desc:'Вручается за заслуги в области экологии.' },
+  { id:'rf-50', era:'rf', name:'Медаль «За милосердие и благотворительность»', year:2000, type:'departmental', material:'Серебро', diameter:'32 мм', tone:'silver', shape:'circle', sub:'Ведомственная награда', ribbon:'На левой стороне груди на пятиугольной колодке с белой лентой', desc:'Вручается за милосердие и благотворительность.' },
+  { id:'rf-51', era:'rf', name:'Орден «За морские заслуги»', year:2002, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'За морские заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с голубой лентой', desc:'Вручается за заслуги в области изучения, освоения и использования Мирового океана.' },
+  { id:'rf-52', era:'rf', name:'Орден «За военные заслуги»', year:1994, type:'state', material:'Серебро, эмаль', diameter:'45 мм', tone:'silver', shape:'star', sub:'За военные заслуги', ribbon:'На левой стороне груди на пятиугольной колодке с красной лентой', desc:'Вручается за образцовое исполнение воинского долга.' },
+];
+
+// Автоматическая привязка картинок по порядку
+MEDALS.forEach((m, index) => {
+  m.img = `images/${index + 1}.jpg`;
+});
+
+const HALLS = [
+  { id:'emp-orders', era:'empire', title:'Императорские ордена', duration:'10 мин', desc:'Высшие государственные награды Российской империи: от Андрея Первозванного до Святого Станислава.', filter: m => m.era === 'empire' && m.type === 'state' },
+  { id:'emp-wars', era:'empire', title:'Войны Империи', duration:'12 мин', desc:'Кавказская, Крымская, Русско-японская и Отечественная война 1812 года.', filter: m => m.era === 'empire' && (m.name.includes('войн') || m.name.includes('оборон') || m.name.includes('взятие') || m.name.includes('Кавказ') || m.name.includes('Порт-Артур') || m.name.includes('1812') || m.name.includes('Бородин') || m.name.includes('Париж')) },
+  { id:'emp-jubilee', era:'empire', title:'Императорские юбилеи', duration:'9 мин', desc:'Коронационные и юбилейные медали дома Романовых.', filter: m => m.era === 'empire' && m.type === 'jubilee' && !m.name.includes('войн') && !m.name.includes('оборон') && !m.name.includes('1812') && !m.name.includes('Бородин') && !m.name.includes('Париж') },
+  { id:'emp-departmental', era:'empire', title:'Ведомственные знаки', duration:'8 мин', desc:'Награды за гражданские заслуги, усердие и спасение.', filter: m => m.era === 'empire' && m.type === 'departmental' },
+  { id:'ussr-orders', era:'ussr', title:'Высшие ордена СССР', duration:'10 мин', desc:'Ленина, Победа, Красное Знамя: символы советской эпохи.', filter: m => m.era === 'ussr' && m.name.includes('Орден') },
+  { id:'ussr-great-patriotic', era:'ussr', title:'Награды Великой Отечественной', duration:'15 мин', desc:'1941—1945: от обороны городов до взятия Берлина.', filter: m => m.era === 'ussr' && (m.name.includes('оборон') || m.name.includes('взятие') || m.name.includes('освобожд') || m.name.includes('Победу') || m.name.includes('Партизану') || m.name.includes('Великой Отечественной')) },
+  { id:'ussr-medals', era:'ussr', title:'Боевые медали', duration:'9 мин', desc:'За отвагу, боевые заслуги, материнство и личное мужество.', filter: m => m.era === 'ussr' && m.type === 'state' && !m.name.includes('Орден') && !m.name.includes('оборон') && !m.name.includes('взятие') && !m.name.includes('освобожд') && !m.name.includes('Победу') && !m.name.includes('Партизану') },
+  { id:'ussr-labor', era:'ussr', title:'Трудовые награды', duration:'12 мин', desc:'Восстановление страны, целина и БАМ: награды за ударный труд.', filter: m => m.era === 'ussr' && m.type === 'departmental' },
+  { id:'ussr-jubilee', era:'ussr', title:'Юбилейные медали СССР', duration:'8 мин', desc:'Праздничные выпуски: Ленин, Октябрь, Победа, города.', filter: m => m.era === 'ussr' && m.type === 'jubilee' && !m.name.includes('Победу') && !m.name.includes('оборон') && !m.name.includes('взятие') && !m.name.includes('освобожд') },
+  { id:'rf-orders', era:'rf', title:'Ордена новой России', duration:'10 мин', desc:'Святой Андрей, Георгий, За заслуги перед Отечеством.', filter: m => m.era === 'rf' && m.type === 'state' },
+  { id:'rf-departmental', era:'rf', title:'Ведомственные награды РФ', duration:'12 мин', desc:'МВД, МЧС, Минобороны: знаки отличия силовых структур.', filter: m => m.era === 'rf' && m.type === 'departmental' },
+  { id:'rf-jubilee', era:'rf', title:'Юбилейные медали РФ', duration:'6 мин', desc:'Памятные даты современной истории.', filter: m => m.era === 'rf' && m.type === 'jubilee' }
+];
+
+const ERA_LABELS = { empire:'Империя', ussr:'СССР', rf:'РФ' };
+const TYPE_LABELS = { state:'Государственная', jubilee:'Юбилейная', departmental:'Ведомственная' };
+const SHAPE_LABELS = { circle:'Круг', oval:'Овал', rhombus:'Ромб', square:'Квадрат', octagon:'Восьмиугольник', star:'Звезда', cross:'Крест' };
+
+/* ====== СОСТОЯНИЕ ====== */
+let state = { era: 'all', view: 'catalog', filterType: 'all', filterEra: 'all', search: '', sort: 'default' };
+let shelves = JSON.parse(localStorage.getItem('shelves') || '[]');
+let compareList = JSON.parse(localStorage.getItem('compareList') || '[]');
+let currentMedalId = null;
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ====== ТЕМА ====== */
+const themeToggle = $('#theme-toggle');
+const htmlEl = document.documentElement;
+const sunIcon = '<svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+const moonIcon = '<svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  htmlEl.setAttribute('data-theme', 'dark');
+  themeToggle.innerHTML = sunIcon;
+}
+themeToggle.addEventListener('click', () => {
+  const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    htmlEl.removeAttribute('data-theme');
+    localStorage.setItem('theme', 'light');
+    themeToggle.innerHTML = moonIcon;
+  } else {
+    htmlEl.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+    themeToggle.innerHTML = sunIcon;
+  }
+});
+
+/* ====== TOASTS ====== */
+function toast(msg, type = '') {
+  const container = $('#toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type ? 'toast-' + type : '');
+  el.textContent = msg;
+  container.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 300);
+  }, 2200);
+}
+
+/* ====== ФИЛЬТРАЦИЯ ====== */
+function getFilteredItems() {
+  let items = MEDALS.slice();
+  if (state.era && state.era !== 'all') items = items.filter(m => m.era === state.era);
+  if (state.filterType !== 'all') items = items.filter(m => m.type === state.filterType);
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    items = items.filter(m =>
+      m.name.toLowerCase().includes(q) ||
+      m.sub.toLowerCase().includes(q) ||
+      m.desc.toLowerCase().includes(q) ||
+      m.material.toLowerCase().includes(q) ||
+      m.year.toString().includes(q) ||
+      (m.shape && SHAPE_LABELS[m.shape] && SHAPE_LABELS[m.shape].toLowerCase().includes(q)) ||
+      (m.ribbon && m.ribbon.toLowerCase().includes(q))
+    );
+  }
+  if (state.sort === 'year-asc') items.sort((a, b) => a.year - b.year);
+  else if (state.sort === 'year-desc') items.sort((a, b) => b.year - a.year);
+  else if (state.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  return items;
+}
+
+/* ====== СЧЕТЧИКИ ====== */
+function initCounts() {
+  $('#count-all').textContent = MEDALS.length;
+  $('#count-empire').textContent = MEDALS.filter(m => m.era === 'empire').length;
+  $('#count-ussr').textContent = MEDALS.filter(m => m.era === 'ussr').length;
+  $('#count-rf').textContent = MEDALS.filter(m => m.era === 'rf').length;
+}
+
+/* ====== РЕНДЕР ====== */
+function render() {
+  $$('.era-card').forEach(c => c.classList.toggle('active', state.era === c.dataset.era));
+
+  document.body.classList.toggle('halls-mode', state.view === 'halls');
+
+  if (state.view === 'catalog') {
+    $('#catalog-view').style.display = '';
+    $('#halls-view').style.display = 'none';
+    $('#filter-types').classList.remove('hidden');
+    $('#filter-eras').classList.add('hidden');
+    renderCatalog();
+  } else {
+    $('#catalog-view').style.display = 'none';
+    $('#halls-view').style.display = '';
+    $('#filter-types').classList.add('hidden');
+    $('#filter-eras').classList.remove('hidden');
+    renderHalls();
+  }
+  updateBadges();
+}
+
+function renderCatalog() {
+  const grid = $('#catalog-view');
+  const items = getFilteredItems();
+  $('#result-count').textContent = `${items.length} экспонатов`;
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>Ничего не найдено</h3><p>Измените фильтры или поисковый запрос.</p></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(m => `
+    <button class="medal-card" onclick="openMedalModal('${m.id}')">
+      <div class="medal-thumb">
+        <img src="${m.img}" class="medal-img-thumb" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+        <div class="medal-shape shape-${m.shape || 'circle'} ${m.tone}" style="display:none"><span class="disc-text">${m.name}</span></div>
+      </div>
+      <div class="medal-meta">
+        <h3>${m.name}</h3>
+        <div class="sub"><span>${m.year}</span><span class="era-badge ${m.era}">${ERA_LABELS[m.era]}</span></div>
+      </div>
+    </button>
+  `).join('');
+}
+
+function renderHalls() {
+  const grid = $('#halls-view');
+  let items = HALLS.slice();
+  if (state.filterEra !== 'all') items = items.filter(h => h.era === state.filterEra);
+  $('#result-count').textContent = `${items.length} залов`;
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>В этой эпохе пока нет залов</h3></div>`;
+    return;
+  }
+  grid.innerHTML = items.map(h => {
+    const count = MEDALS.filter(h.filter).length;
+    const emblem = h.era === 'empire' ? 'ИМПЕРИЯ' : h.era === 'ussr' ? 'СССР' : 'РФ';
+    return `
+    <button class="hall-card" onclick="openHallModal('${h.id}')">
+      <div class="hall-cover">
+        <div class="hall-emblem">${emblem}</div>
+      </div>
+      <div class="hall-body">
+        <h3>${h.title}</h3>
+        <p>${h.desc}</p>
+        <div class="hall-footer">
+          <span class="era-dot ${h.era}">${ERA_LABELS[h.era]}</span>
+          <span>${count} экспонатов</span>
+          <span>· ${h.duration}</span>
+        </div>
+      </div>
+    </button>
+  `}).join('');
+}
+
+/* ====== МОДАЛКА МЕДАЛИ ====== */
+function openMedalModal(id) {
+  currentMedalId = id;
+  const m = MEDALS.find(x => x.id === id);
+  if (!m) return;
+
+  $('#modal-title').textContent = m.name;
+  $('#modal-sub').textContent = m.sub;
+  $('#modal-year').textContent = m.year;
+  $('#modal-material').textContent = m.material;
+  $('#modal-diameter').textContent = m.diameter;
+  $('#modal-type').textContent = TYPE_LABELS[m.type];
+  $('#modal-ribbon').textContent = m.ribbon || '—';
+  $('#modal-shape').textContent = m.shape ? SHAPE_LABELS[m.shape] : '—';
+  $('#modal-desc').textContent = m.desc;
+
+  const badge = $('#modal-era');
+  badge.className = 'era-badge ' + m.era;
+  badge.textContent = ERA_LABELS[m.era];
+
+  const imgEl = $('#modal-image');
+  const fallbackEl = $('#fallback-disc');
+  
+  if (m.img) {
+    imgEl.src = m.img;
+    imgEl.style.display = 'block';
+    fallbackEl.style.display = 'none';
+  } else {
+    imgEl.style.display = 'none';
+    fallbackEl.style.display = 'flex';
+    fallbackEl.className = 'medal-face-full medal-shape shape-' + (m.shape || 'circle') + ' ' + m.tone;
+    fallbackEl.innerHTML = `<span class="disc-text">${m.name}</span>`;
+  }
+
+  updateModalButtons();
+  $('#medal-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  $('#' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ====== ПОЛКИ И СРАВНЕНИЕ ====== */
+function updateBadges() {
+  const shelfBadge = $('#shelf-badge');
+  shelfBadge.textContent = shelves.length;
+  shelfBadge.classList.toggle('show', shelves.length > 0);
+
+  const compareBadge = $('#compare-badge');
+  compareBadge.textContent = compareList.length;
+  compareBadge.classList.toggle('show', compareList.length > 0);
+  
+  const clearBtn = $('#compare-clear-btn');
+  if(clearBtn) clearBtn.style.display = compareList.length > 0 ? 'inline-flex' : 'none';
+}
+
+function updateModalButtons() {
+  const btnShelf = $('#modal-btn-shelf');
+  const btnCompare = $('#modal-btn-compare');
+  
+  if (shelves.includes(currentMedalId)) {
+    btnShelf.className = 'btn btn-saved';
+    btnShelf.textContent = '✓ На полке';
+  } else {
+    btnShelf.className = 'btn btn-primary';
+    btnShelf.textContent = '＋ На полку';
+  }
+
+  if (compareList.includes(currentMedalId)) {
+    btnCompare.className = 'btn btn-saved';
+    btnCompare.textContent = '✓ В сравнении';
+  } else {
+    btnCompare.className = 'btn btn-secondary';
+    btnCompare.textContent = '⚖ Сравнить';
+  }
+}
+
+function toggleShelfActive() {
+  if (!currentMedalId) return;
+  if (shelves.includes(currentMedalId)) {
+    shelves = shelves.filter(id => id !== currentMedalId);
+    toast('Убрано с полки', 'warn');
+  } else {
+    shelves.push(currentMedalId);
+    toast('Добавлено на полку', 'success');
+  }
+  localStorage.setItem('shelves', JSON.stringify(shelves));
+  updateBadges();
+  updateModalButtons();
+  if ($('#shelves-modal-bg').classList.contains('open')) openShelves();
+}
+
+function toggleCompareActive() {
+  if (!currentMedalId) return;
+  if (compareList.includes(currentMedalId)) {
+    compareList = compareList.filter(id => id !== currentMedalId);
+    toast('Убрано из сравнения', 'warn');
+  } else {
+    if (compareList.length >= 4) {
+      toast('Можно сравнивать не более 4 наград', 'warn');
+      return;
+    }
+    compareList.push(currentMedalId);
+    toast('Добавлено к сравнению', 'success');
+  }
+  localStorage.setItem('compareList', JSON.stringify(compareList));
+  updateBadges();
+  updateModalButtons();
+  if ($('#compare-modal-bg').classList.contains('open')) openCompare();
+}
+
+function clearCompare() {
+  compareList = [];
+  localStorage.setItem('compareList', JSON.stringify(compareList));
+  updateBadges();
+  openCompare();
+  toast('Сравнение очищено', 'warn');
+}
+
+/* ====== ОТКРЫТИЕ МОДАЛОК ПОЛОК И СРАВНЕНИЯ ====== */
+function openShelves() {
+  const content = $('#shelves-content');
+  if (shelves.length === 0) {
+    content.innerHTML = `<div class="empty-state"><h3>Полки пусты</h3><p>Добавляйте награды, чтобы они появились здесь.</p></div>`;
+  } else {
+    content.innerHTML = `<div class="catalog">
+      ${shelves.map(id => {
+        const m = MEDALS.find(x => x.id === id);
+        if(!m) return '';
+        return `
+        <button class="medal-card" onclick="closeModal('shelves-modal-bg'); openMedalModal('${m.id}')">
+          <div class="medal-thumb">
+            <img src="${m.img}" class="medal-img-thumb" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="medal-shape shape-${m.shape || 'circle'} ${m.tone}" style="display:none"><span class="disc-text">${m.name}</span></div>
+          </div>
+          <div class="medal-meta">
+            <h3>${m.name}</h3>
+            <div class="sub"><span>${m.year}</span><span class="era-badge ${m.era}">${ERA_LABELS[m.era]}</span></div>
+          </div>
+        </button>
+        `;
+      }).join('')}
+    </div>`;
+  }
+  $('#shelves-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openCompare() {
+  const content = $('#compare-content');
+  if (compareList.length === 0) {
+    content.innerHTML = `<div class="empty-state"><h3>Нет наград для сравнения</h3><p>Нажмите «Сравнить» в карточке награды.</p></div>`;
+  } else {
+    const items = compareList.map(id => MEDALS.find(x => x.id === id)).filter(Boolean);
+    
+    content.innerHTML = `
+      <div style="overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th></th>
+              ${items.map(m => `
+                <td>
+                  <div class="compare-item-header">
+                    <img src="${m.img}" class="medal-img-thumb" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                    <div class="medal-shape shape-${m.shape || 'circle'} ${m.tone}" style="display:none"><span class="disc-text">${m.name}</span></div>
+                    <strong style="font-size:12px">${m.name}</strong>
+                    <button class="btn-remove" onclick="removeFromCompare('${m.id}')">Удалить</button>
+                  </div>
+                </td>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>Эпоха</th>${items.map(m => `<td><span class="era-badge ${m.era}">${ERA_LABELS[m.era]}</span></td>`).join('')}</tr>
+            <tr><th>Год</th>${items.map(m => `<td>${m.year}</td>`).join('')}</tr>
+            <tr><th>Тип</th>${items.map(m => `<td>${TYPE_LABELS[m.type]}</td>`).join('')}</tr>
+            <tr><th>Материал</th>${items.map(m => `<td>${m.material}</td>`).join('')}</tr>
+            <tr><th>Диаметр</th>${items.map(m => `<td>${m.diameter}</td>`).join('')}</tr>
+            <tr><th>Форма</th>${items.map(m => `<td>${m.shape ? SHAPE_LABELS[m.shape] : '—'}</td>`).join('')}</tr>
+            <tr><th>Ношение</th>${items.map(m => `<td>${m.ribbon || '—'}</td>`).join('')}</tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+  $('#compare-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function removeFromCompare(id) {
+  compareList = compareList.filter(x => x !== id);
+  localStorage.setItem('compareList', JSON.stringify(compareList));
+  updateBadges();
+  openCompare();
+}
+
+/* ====== МОДАЛКА ЗАЛОВ ====== */
+function openHallModal(id) {
+  const h = HALLS.find(x => x.id === id);
+  if (!h) return;
+  
+  $('#hall-modal-title').textContent = h.title;
+  const items = MEDALS.filter(h.filter);
+  
+  const content = $('#hall-modal-content');
+  if (items.length === 0) {
+    content.innerHTML = `<div class="empty-state"><h3>В этом зале пока нет наград</h3></div>`;
+  } else {
+    content.innerHTML = `<p style="margin-bottom:24px; color:var(--muted);">${h.desc}</p>
+    <div class="catalog">
+      ${items.map(m => `
+        <button class="medal-card" onclick="closeModal('hall-modal-bg'); openMedalModal('${m.id}')">
+          <div class="medal-thumb">
+            <img src="${m.img}" class="medal-img-thumb" alt="${m.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="medal-shape shape-${m.shape || 'circle'} ${m.tone}" style="display:none"><span class="disc-text">${m.name}</span></div>
+          </div>
+          <div class="medal-meta">
+            <h3>${m.name}</h3>
+            <div class="sub"><span>${m.year}</span><span class="era-badge ${m.era}">${ERA_LABELS[m.era]}</span></div>
+          </div>
+        </button>
+      `).join('')}
+    </div>`;
+  }
+  
+  $('#hall-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ====== ФИЛЬТРЫ И СОБЫТИЯ ====== */
+function resetFilters() {
+  state.era = 'all'; state.filterType = 'all'; state.filterEra = 'all'; state.search = ''; state.sort = 'default';
+  $('#search-input').value = '';
+  $('#sort-select').value = 'default';
+  $$('[data-filter]').forEach(c => c.classList.toggle('active', c.dataset.filter === 'all'));
+  $$('[data-hera]').forEach(c => c.classList.toggle('active', c.dataset.hera === 'all'));
+  render();
+  window.scrollTo(0,0);
+}
+
+function handleSearch(val) {
+  state.search = val;
+  render();
+}
+
+function handleSort(val) {
+  state.sort = val;
+  renderCatalog();
+}
+
+$$('.era-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const era = card.dataset.era;
+    state.era = state.era === era ? 'all' : era;
+    render();
+  });
+});
+
+$$('[data-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.view = btn.dataset.view;
+    $$('[data-view]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+$$('[data-filter]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    state.filterType = chip.dataset.filter;
+    $$('[data-filter]').forEach(c => c.classList.toggle('active', c === chip));
+    render();
+  });
+});
+
+$$('[data-hera]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    state.filterEra = chip.dataset.hera;
+    $$('[data-hera]').forEach(c => c.classList.toggle('active', c === chip));
+    renderHalls();
+  });
+});
+
+$$('.modal-bg').forEach(bg => {
+  bg.addEventListener('click', e => {
+    if (e.target === bg) closeModal(bg.id);
+  });
+});
+document.addEventListener('keydown', e => { 
+  if (e.key === 'Escape') {
+    closeModal('medal-modal-bg'); closeModal('shelves-modal-bg'); closeModal('compare-modal-bg'); closeModal('hall-modal-bg'); closeModal('quiz-modal-bg');
+  }
+  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+    e.preventDefault();
+    $('#search-input').focus();
+  }
+});
+
+/* ====== НАВИГАЦИЯ В МОДАЛКЕ ====== */
+function navigateMedal(dir) {
+  if (!currentMedalId) return;
+  let currentIndex = -1;
+  
+  const items = getFilteredItems();
+  currentIndex = items.findIndex(m => m.id === currentMedalId);
+  
+  if (currentIndex === -1) return;
+  
+  let newIndex = currentIndex + dir;
+  if (newIndex < 0) newIndex = items.length - 1;
+  if (newIndex >= items.length) newIndex = 0;
+  
+  openMedalModal(items[newIndex].id);
+}
+
+function openRandomMedal() {
+  const items = getFilteredItems();
+  if (items.length === 0) return;
+  const random = items[Math.floor(Math.random() * items.length)];
+  openMedalModal(random.id);
+}
+
+/* ====== QUIZ ====== */
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz() {
+  quizQuestions = [];
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  
+  const shuffled = MEDALS.slice().sort(() => 0.5 - Math.random());
+  const selected = shuffled.slice(0, 5);
+  
+  selected.forEach(medal => {
+    const wrongYears = new Set();
+    while(wrongYears.size < 3) {
+      const yearOffset = Math.floor(Math.random() * 80) - 40;
+      const wrongYear = medal.year + yearOffset;
+      if (wrongYear > 1600 && wrongYear < 2030 && wrongYear !== medal.year) {
+        wrongYears.add(wrongYear);
+      }
+    }
+    
+    const options = [...wrongYears, medal.year].sort(() => 0.5 - Math.random());
+    
+    quizQuestions.push({
+      medal: medal,
+      options: options,
+      correctIndex: options.indexOf(medal.year)
+    });
+  });
+  
+  renderQuiz();
+  $('#quiz-modal-bg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderQuiz() {
+  const content = $('#quiz-content');
+  
+  if (quizIndex >= quizQuestions.length) {
+    content.innerHTML = `
+      <div class="quiz-result">
+        <h3>Квиз завершён!</h3>
+        <p>Ваш результат:</p>
+        <div class="quiz-score">${quizScore} / ${quizQuestions.length}</div>
+        <p>${quizScore === quizQuestions.length ? 'Идеально! Вы настоящий знаток!' : quizScore >= 3 ? 'Отличный результат!' : 'Стоит повторить историю наград.'}</p>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="startQuiz()">Пройти заново</button>
+      </div>
+    `;
+    return;
+  }
+  
+  const q = quizQuestions[quizIndex];
+  const medal = q.medal;
+  
+  content.innerHTML = `
+    <div class="quiz-container">
+      <div class="quiz-progress">Вопрос ${quizIndex + 1} из ${quizQuestions.length}</div>
+      <div style="display:flex; justify-content:center; margin: 10px 0;">
+        <img src="${medal.img}" style="width:140px; height:140px; object-fit:contain; filter:drop-shadow(0 8px 16px rgba(0,0,0,.15));" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="medal-shape shape-${medal.shape || 'circle'} ${medal.tone}" style="display:none; width:140px; height:140px;"><span class="disc-text">${medal.name}</span></div>
+      </div>
+      <div class="quiz-question">Какой год у награды<br>«${medal.name}»?</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option" onclick="answerQuiz(${i})" ${quizAnswered ? 'disabled' : ''}>${opt}</button>
+        `).join('')}
+      </div>
+      <div id="quiz-feedback" style="margin-top:16px; font-weight:600; min-height:24px;"></div>
+    </div>
+  `;
+}
+
+function answerQuiz(index) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  
+  const q = quizQuestions[quizIndex];
+  const options = document.querySelectorAll('.quiz-option');
+  
+  options[q.correctIndex].classList.add('correct');
+  
+  if (index !== q.correctIndex) {
+    options[index].classList.add('wrong');
+  } else {
+    quizScore++;
+  }
+  
+  const feedback = document.getElementById('quiz-feedback');
+  feedback.innerHTML = index === q.correctIndex 
+    ? `<span style="color:#2b7a3b">Верно! Это ${q.medal.year} год.</span>` 
+    : `<span style="color:var(--era-ussr)">Неверно. Правильный ответ: ${q.medal.year} год.</span>`;
+    
+  setTimeout(() => {
+    quizIndex++;
+    quizAnswered = false;
+    renderQuiz();
+  }, 2000);
+}
+
+/* ====== BACK TO TOP ====== */
+window.addEventListener('scroll', () => {
+  const btn = $('#back-to-top');
+  if (window.scrollY > 400) btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+/* ====== СТАРТ ====== */
+initCounts();
+updateBadges();
+render();
+</script>
+</body>
+</html>
